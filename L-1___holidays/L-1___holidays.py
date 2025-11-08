@@ -28,8 +28,8 @@ def get_holidays_inf(token):
     response = requests.get(url, params=payload)
     response.raise_for_status()
     for holiday_data in response.json()["response"]["holidays"]:
-        datetime = holiday_data["date"]["datetime"]
-        print(f"Дата: {datetime["day"]} {MONTHS.get(datetime["month"])}\nНазвание праздника: {holiday_data["name"]}\nОписание: {holiday_data["description"]}")
+        datetime_info = holiday_data["date"]["datetime"]
+        print(f'Дата: {datetime_info["day"]} {MONTHS.get(datetime_info["month"])}\nНазвание праздника: {holiday_data["name"]}\nОписание: {holiday_data["description"]}')
 
 
 def main():
@@ -39,4 +39,5 @@ def main():
 
 
 if __name__ == "__main__":
+
     main()
